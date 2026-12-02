@@ -226,12 +226,12 @@ h6 {
     display: block;
 }
 
-/* firstwhite.png - visible on dark header */
+/* firstwhite.webp - visible on dark header */
 .logo-img--light {
     display: none;
 }
 
-/* First.png      - hidden on dark header  */
+/* First.webp      - hidden on dark header  */
 
 .header.scrolled .logo-img--dark {
     display: none;
@@ -377,20 +377,13 @@ h6 {
     }
 }
 
-.hero-art-image--68825 {
-    background-image: none;
-}
-
-.hero-art-image--68825::before {
-    content: none;
-}
-
-.hero-art-image--68825::after {
-    content: '';
+.hero-art-photo {
     position: absolute;
     inset: 0;
-    z-index: 1;
-    background: url("assets/images/imagenIndex.jpeg") center bottom / contain no-repeat;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
 }
 
 /* HERO IMAGE */
@@ -399,7 +392,7 @@ h6 {
     height: 100vh;
     background-image:
         linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
-        url("assets/images/portada.png");
+        url("assets/images/portada.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -410,6 +403,7 @@ h6 {
 
 .hero-logo {
     width: 500px;
+    height: auto;
     max-width: 80%;
     animation: floatLogo 3.5s ease-in-out infinite;
     filter: drop-shadow(0 4px 15px rgba(0, 0, 0, 0.5));
@@ -903,7 +897,9 @@ h6 {
 }
 
 .footer-logo {
-    height: 100px;
+    width: 246px;
+    max-width: 100%;
+    height: auto;
     margin-bottom: 12px;
 }
 
@@ -1892,7 +1888,7 @@ h6 {
 .hero-shop {
     background:
         linear-gradient(90deg, rgba(15, 11, 8, 0.98) 0%, rgba(15, 11, 8, 0.9) 48%, rgba(15, 11, 8, 0.38) 100%),
-        url("assets/images/pack.png") calc(50% + 390px) 62% / 430px auto no-repeat,
+        url("assets/images/pack.webp") calc(50% + 390px) 62% / 430px auto no-repeat,
         #17110d;
 }
 
@@ -3419,10 +3415,25 @@ body.cart-open {
     align-items: flex-end;
     padding: clamp(70px, 10vw, 130px) max(30px, calc((100vw - 1200px) / 2));
     color: #fff;
-    background-image: linear-gradient(90deg, rgba(8, 7, 6, 0.92) 0%, rgba(8, 7, 6, 0.58) 48%, rgba(8, 7, 6, 0.18) 100%),
-        url('assets/images/restaurante/res10.jpg');
-    background-position: center;
-    background-size: cover;
+    background-color: #080706;
+}
+
+.restaurant-music-photo,
+.restaurant-music::before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.restaurant-music-photo {
+    object-fit: cover;
+}
+
+.restaurant-music::before {
+    content: '';
+    z-index: 1;
+    background: linear-gradient(90deg, rgba(8, 7, 6, 0.92) 0%, rgba(8, 7, 6, 0.58) 48%, rgba(8, 7, 6, 0.18) 100%);
 }
 
 .restaurant-music-content {
@@ -3593,7 +3604,10 @@ body.cart-open {
 
     .restaurant-music {
         min-height: 680px;
-        background-position: 63% center;
+    }
+
+    .restaurant-music-photo {
+        object-position: 63% center;
     }
 
     .restaurant-menu-download {
@@ -3615,6 +3629,18 @@ body.cart-open {
         url('assets/images/planta/planta6.jpg');
     background-position: center 52%;
     background-size: cover;
+}
+
+@media (min-width: 1200px) and (min-aspect-ratio: 3/2) {
+    .plant-hero {
+        --plant-photo-width: min(72%, 1326px);
+        background-color: #080d08;
+        background-image: linear-gradient(90deg, #080d08, rgba(8, 13, 8, 0.55) 35%, rgba(8, 13, 8, 0.15)),
+            url('assets/images/planta/planta6.jpg');
+        background-position: right center, right 52%;
+        background-size: var(--plant-photo-width) 100%, var(--plant-photo-width) auto;
+        background-repeat: no-repeat;
+    }
 }
 
 .plant-hero-content {

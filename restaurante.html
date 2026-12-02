@@ -7,7 +7,8 @@
     <title>Restaurante - Santa Cruz Brewery</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="preload" as="image" href="assets/images/restaurante/res4.jpg" fetchpriority="high">
+    <link rel="stylesheet" href="styles.css?v=3">
     <script src="animations.js" defer></script>
     <script>
         window.addEventListener('scroll', function () {
@@ -45,8 +46,8 @@
     <header class="header">
         <div class="container">
             <a href="index.html" class="logo">
-                <img src="assets/images/firstwhite.png" alt="Santa Cruz Brewery" class="logo-img logo-img--dark">
-                <img src="assets/images/First.png" alt="Santa Cruz Brewery" class="logo-img logo-img--light">
+                <img src="assets/images/firstwhite.webp" alt="Santa Cruz Brewery" class="logo-img logo-img--dark" width="4146" height="1013" decoding="async">
+                <img src="assets/images/First.webp" alt="Santa Cruz Brewery" class="logo-img logo-img--light" width="4168" height="922" decoding="async">
             </a>
 
             <nav class="menu">
@@ -87,11 +88,11 @@
             <div class="restaurant-collage restaurant-collage--two">
                 <figure class="restaurant-photo restaurant-photo--tall">
                     <img src="assets/images/restaurante/res11.jpg" alt="Coctel de frutos rojos con limón"
-                        loading="lazy">
+                        loading="lazy" decoding="async">
                 </figure>
                 <figure class="restaurant-photo">
                     <img src="assets/images/restaurante/res10.jpg" alt="Coctel servido en taza de cobre"
-                        loading="lazy">
+                        loading="lazy" decoding="async">
                 </figure>
             </div>
         </section>
@@ -108,15 +109,15 @@
             <div class="restaurant-collage restaurant-collage--three">
                 <figure class="restaurant-photo restaurant-photo--wide">
                     <img src="assets/images/restaurante/res9.jpg" alt="Coctel fresco con pepino y limón"
-                        loading="lazy">
+                        loading="lazy" decoding="async">
                 </figure>
                 <figure class="restaurant-photo">
                     <img src="assets/images/restaurante/res4.jpg" alt="Cerveza artesanal junto a un plato del pub"
-                        loading="lazy">
+                        loading="lazy" decoding="async">
                 </figure>
                 <figure class="restaurant-photo">
                     <img src="assets/images/restaurante/res8.jpg" alt="Nachos acompañados de cerveza artesanal"
-                        loading="lazy">
+                        loading="lazy" decoding="async">
                 </figure>
             </div>
         </section>
@@ -138,32 +139,33 @@
             <div class="restaurant-food-gallery">
                 <figure class="food-photo food-photo--large">
                     <img src="assets/images/restaurante/res5.jpg" alt="Selección de platos para compartir"
-                        loading="lazy">
+                        loading="lazy" decoding="async">
                 </figure>
                 <figure class="food-photo">
                     <img src="assets/images/restaurante/res1.jpg" alt="Tabla con carnes, camarones y tortillas"
-                        loading="lazy">
+                        loading="lazy" decoding="async">
                 </figure>
                 <figure class="food-photo food-photo--wide">
                     <img src="assets/images/restaurante/res6.jpg" alt="Hamburguesa con papas y cerveza artesanal"
-                        loading="lazy">
+                        loading="lazy" decoding="async">
                 </figure>
                 <figure class="food-photo">
                     <img src="assets/images/restaurante/res2.jpg" alt="Plato de mariscos con acompañamientos"
-                        loading="lazy">
+                        loading="lazy" decoding="async">
                 </figure>
                 <figure class="food-photo">
                     <img src="assets/images/restaurante/res3.jpg" alt="Brochetas de camarón con ensalada"
-                        loading="lazy">
+                        loading="lazy" decoding="async">
                 </figure>
                 <figure class="food-photo food-photo--wide">
                     <img src="assets/images/restaurante/res7.jpg" alt="Alitas glaseadas con papas y salsas"
-                        loading="lazy">
+                        loading="lazy" decoding="async">
                 </figure>
             </div>
         </section>
 
         <section class="restaurant-music" aria-labelledby="musica-title">
+            <img class="restaurant-music-photo" src="assets/images/restaurante/res10.jpg" alt="" loading="lazy" decoding="async">
             <div class="restaurant-music-content">
                 <span class="restaurant-eyebrow">Noches con ritmo</span>
                 <h2 id="musica-title">Música en vivo</h2>
@@ -191,8 +193,8 @@
     <footer class="footer">
         <div class="footer-container">
             <div class="footer-brand">
-                <img src="assets/images/firstwhite.png" alt="Santa Cruz Brewery"
-                    style="height:60px; margin-bottom:12px;">
+                <img src="assets/images/firstwhite.webp" alt="Santa Cruz Brewery"
+                    class="footer-logo" width="4146" height="1013" loading="lazy" decoding="async">
                 <p>Cervezas artesanales de calidad premium.<br>Primera cervecería de Galápagos.</p>
             </div>
             <div class="footer-links">

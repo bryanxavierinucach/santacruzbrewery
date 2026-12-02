@@ -7,7 +7,8 @@
     <title>Santa Cruz Brewery</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="preload" as="image" href="assets/images/portada.webp" fetchpriority="high">
+    <link rel="stylesheet" href="styles.css?v=3">
     <script src="animations.js" defer></script>
     <script>
         window.addEventListener('scroll', function () {
@@ -49,8 +50,8 @@
     <header class="header">
         <div class="container">
             <a href="index.html" class="logo">
-                <img src="assets/images/firstwhite.png" alt="Santa Cruz Brewery" class="logo-img logo-img--dark">
-                <img src="assets/images/First.png" alt="Santa Cruz Brewery" class="logo-img logo-img--light">
+                <img src="assets/images/firstwhite.webp" alt="Santa Cruz Brewery" class="logo-img logo-img--dark" width="4146" height="1013" decoding="async">
+                <img src="assets/images/First.webp" alt="Santa Cruz Brewery" class="logo-img logo-img--light" width="4168" height="922" decoding="async">
             </a>
 
             <nav class="menu">
@@ -72,7 +73,7 @@
     </header>
 
     <section class="hero">
-        <img src="assets/images/logo.png" alt="Santa Cruz Brewery Logo" class="hero-logo">
+        <img src="assets/images/logo.webp" alt="Santa Cruz Brewery Logo" class="hero-logo" width="528" height="588">
     </section>
     <section class="featured">
 
@@ -86,12 +87,12 @@
             <li class="products-item has-glass js-products-item js-shelf-item">
                 <a class="products-item-link" href="cervezas.html#hazy-ipa" aria-label="Ver descripción de Hazy IPA">
                     <figure class="products-item-art products-item-art--bottle">
-                        <img class="products-item-art-image" src="assets/images/ipabotella.png" loading="lazy"
-                            alt="Botella de cerveza IPA">
+                        <img class="products-item-art-image" src="assets/images/ipabotella.webp" loading="lazy"
+                            alt="Botella de cerveza IPA" width="1080" height="1080" decoding="async">
 
                         <picture class="products-item-art-glass">
-                            <img class="products-item-art-glass-image" src="assets/images/ipacopa.png" loading="lazy"
-                                alt="Copa de cerveza IPA">
+                            <img class="products-item-art-glass-image" src="assets/images/ipacopa.webp" loading="lazy"
+                                alt="Copa de cerveza IPA" width="1080" height="1080" decoding="async">
                         </picture>
                     </figure>
                 </a>
@@ -100,12 +101,12 @@
             <li class="products-item has-glass js-products-item js-shelf-item">
                 <a class="products-item-link" href="cervezas.html#porter" aria-label="Ver descripción de Porter">
                     <figure class="products-item-art products-item-art--can">
-                        <img class="products-item-art-image" src="assets/images/poterbotella.png" loading="lazy"
-                            alt="Botella de cerveza Porter">
+                        <img class="products-item-art-image" src="assets/images/poterbotella.webp" loading="lazy"
+                            alt="Botella de cerveza Porter" width="1080" height="1080" decoding="async">
 
                         <picture class="products-item-art-glass">
-                            <img class="products-item-art-glass-image" src="assets/images/potercopa.png" loading="lazy"
-                                alt="Copa de cerveza Porter">
+                            <img class="products-item-art-glass-image" src="assets/images/potercopa.webp" loading="lazy"
+                                alt="Copa de cerveza Porter" width="1080" height="1080" decoding="async">
                         </picture>
                     </figure>
                 </a>
@@ -114,12 +115,12 @@
             <li class="products-item has-glass js-products-item js-shelf-item">
                 <a class="products-item-link" href="cervezas.html#red-ale" aria-label="Ver descripción de Red Ale">
                     <figure class="products-item-art products-item-art--can">
-                        <img class="products-item-art-image" src="assets/images/redalebotella.png" loading="lazy"
-                            alt="Botella de cerveza Red Ale">
+                        <img class="products-item-art-image" src="assets/images/redalebotella.webp" loading="lazy"
+                            alt="Botella de cerveza Red Ale" width="1080" height="1080" decoding="async">
 
                         <picture class="products-item-art-glass">
-                            <img class="products-item-art-glass-image" src="assets/images/redalecopa.png" loading="lazy"
-                                alt="Copa de cerveza Red Ale">
+                            <img class="products-item-art-glass-image" src="assets/images/redalecopa.webp" loading="lazy"
+                                alt="Copa de cerveza Red Ale" width="1080" height="1080" decoding="async">
                         </picture>
                     </figure>
                 </a>
@@ -127,12 +128,12 @@
             <li class="products-item has-glass js-products-item js-shelf-item">
                 <a class="products-item-link" href="cervezas.html#volcanica" aria-label="Ver descripción de Volcánica">
                     <figure class="products-item-art products-item-art--can">
-                        <img class="products-item-art-image" src="assets/images/volcanicabotella.png" loading="lazy"
-                            alt="Botella de cerveza Volcánica">
+                        <img class="products-item-art-image" src="assets/images/volcanicabotella.webp" loading="lazy"
+                            alt="Botella de cerveza Volcánica" width="1080" height="1080" decoding="async">
 
                         <picture class="products-item-art-glass">
-                            <img class="products-item-art-glass-image" src="assets/images/volcanicacopa.png"
-                                loading="lazy" alt="Copa de cerveza Volcánica">
+                            <img class="products-item-art-glass-image" src="assets/images/volcanicacopa.webp"
+                                loading="lazy" alt="Copa de cerveza Volcánica" width="1080" height="1080" decoding="async">
                         </picture>
                     </figure>
                 </a>
@@ -140,12 +141,12 @@
             <li class="products-item has-glass js-products-item js-shelf-item">
                 <a class="products-item-link" href="cervezas.html#white-stout" aria-label="Ver descripción de White Stout">
                     <figure class="products-item-art products-item-art--can">
-                        <img class="products-item-art-image" src="assets/images/whitestoutbotella.png" loading="lazy"
-                            alt="Botella de cerveza White Stout">
+                        <img class="products-item-art-image" src="assets/images/whitestoutbotella.webp" loading="lazy"
+                            alt="Botella de cerveza White Stout" width="1080" height="1080" decoding="async">
 
                         <picture class="products-item-art-glass">
-                            <img class="products-item-art-glass-image" src="assets/images/whitestoutcopa.png"
-                                loading="lazy" alt="Copa de cerveza White Stout">
+                            <img class="products-item-art-glass-image" src="assets/images/whitestoutcopa.webp"
+                                loading="lazy" alt="Copa de cerveza White Stout" width="1080" height="1080" decoding="async">
                         </picture>
                     </figure>
                 </a>
@@ -171,14 +172,16 @@
             <p class="hero-art-subtitle">Nuestras Cervezas</p>
             <h2 class="hero-art-title">El sabor de Galápagos</h2>
         </div>
-        <div class="hero-art-image hero-art-image--68825"></div>
+        <div class="hero-art-image">
+            <img class="hero-art-photo" src="assets/images/imagenIndex.jpeg" alt="" loading="lazy" decoding="async">
+        </div>
     </section>
 
     <footer class="footer">
         <div class="footer-container">
             <div class="footer-brand">
-                <img src="assets/images/firstwhite.png" alt="Santa Cruz Brewery"
-                    style="height:60px; margin-bottom:12px;">
+                <img src="assets/images/firstwhite.webp" alt="Santa Cruz Brewery"
+                    class="footer-logo" width="4146" height="1013" loading="lazy" decoding="async">
                 <p>Cervezas artesanales de calidad premium.<br>Primera cervecería de Galápagos.</p>
             </div>
             <div class="footer-links">

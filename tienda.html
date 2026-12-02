@@ -9,7 +9,8 @@
         content="Explora las cervezas especiales y la indumentaria de Santa Cruz Brewery, arma tu carrito y solicita tu pedido.">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="preload" as="image" href="assets/images/pack.webp" fetchpriority="high" media="(width > 768px)">
+    <link rel="stylesheet" href="styles.css?v=3">
     <script src="animations.js" defer></script>
     <script>
         window.addEventListener('scroll', function () {
@@ -360,8 +361,8 @@
     <header class="header">
         <div class="container">
             <a href="index.html" class="logo">
-                <img src="assets/images/firstwhite.png" alt="Santa Cruz Brewery" class="logo-img logo-img--dark">
-                <img src="assets/images/First.png" alt="Santa Cruz Brewery" class="logo-img logo-img--light">
+                <img src="assets/images/firstwhite.webp" alt="Santa Cruz Brewery" class="logo-img logo-img--dark" width="4146" height="1013" decoding="async">
+                <img src="assets/images/First.webp" alt="Santa Cruz Brewery" class="logo-img logo-img--light" width="4168" height="922" decoding="async">
             </a>
 
             <nav class="menu">
@@ -423,9 +424,9 @@
         <div class="products-grid">
 
             <article class="product-card" data-category="cervezas" data-id="hammerhead-ipa"
-                data-name="Hammerhead IPA" data-price="5" data-image="assets/images/ipabotella.png">
+                data-name="Hammerhead IPA" data-price="5" data-image="assets/images/ipabotella.webp">
                 <div class="product-image">
-                    <img src="assets/images/ipabotella.png" alt="Botella de cerveza Hammerhead IPA">
+                    <img src="assets/images/ipabotella.webp" alt="Botella de cerveza Hammerhead IPA" loading="lazy" decoding="async">
                     <span class="product-badge">Más Vendido</span>
                 </div>
                 <div class="product-info">
@@ -441,9 +442,9 @@
             </article>
 
             <article class="product-card" data-category="cervezas" data-id="carapachupa-porter"
-                data-name="Carapachupa Porter" data-price="5" data-image="assets/images/poterbotella.png">
+                data-name="Carapachupa Porter" data-price="5" data-image="assets/images/poterbotella.webp">
                 <div class="product-image">
-                    <img src="assets/images/poterbotella.png" alt="Botella de cerveza Carapachupa Porter">
+                    <img src="assets/images/poterbotella.webp" alt="Botella de cerveza Carapachupa Porter" loading="lazy" decoding="async">
                 </div>
                 <div class="product-info">
                     <h3>Carapachupa</h3>
@@ -458,9 +459,9 @@
             </article>
 
             <article class="product-card" data-category="cervezas" data-id="colorada-red-ale"
-                data-name="Colorada Red Ale" data-price="5" data-image="assets/images/redalebotella.png">
+                data-name="Colorada Red Ale" data-price="5" data-image="assets/images/redalebotella.webp">
                 <div class="product-image">
-                    <img src="assets/images/redalebotella.png" alt="Botella de cerveza Colorada Red Ale">
+                    <img src="assets/images/redalebotella.webp" alt="Botella de cerveza Colorada Red Ale" loading="lazy" decoding="async">
                 </div>
                 <div class="product-info">
                     <h3>Colorada</h3>
@@ -475,9 +476,9 @@
             </article>
 
             <article class="product-card" data-category="cervezas" data-id="volcanica-specialty"
-                data-name="Volcánica Specialty Ale" data-price="5" data-image="assets/images/volcanicabotella.png">
+                data-name="Volcánica Specialty Ale" data-price="5" data-image="assets/images/volcanicabotella.webp">
                 <div class="product-image">
-                    <img src="assets/images/volcanicabotella.png" alt="Botella de cerveza Volcánica">
+                    <img src="assets/images/volcanicabotella.webp" alt="Botella de cerveza Volcánica" loading="lazy" decoding="async">
                     <span class="product-badge">Edición especial</span>
                 </div>
                 <div class="product-info">
@@ -493,9 +494,9 @@
             </article>
 
             <article class="product-card" data-category="cervezas" data-id="blond-cafe"
-                data-name="Blond con Café" data-price="5" data-image="assets/images/whitestoutbotella.png">
+                data-name="Blond con Café" data-price="5" data-image="assets/images/whitestoutbotella.webp">
                 <div class="product-image">
-                    <img src="assets/images/whitestoutbotella.png" alt="Botella de cerveza Blond con Café">
+                    <img src="assets/images/whitestoutbotella.webp" alt="Botella de cerveza Blond con Café" loading="lazy" decoding="async">
                     <span class="product-badge">Nueva</span>
                 </div>
                 <div class="product-info">
@@ -511,9 +512,9 @@
             </article>
 
             <article class="product-card" data-category="cervezas" data-id="four-pack"
-                data-name="Four Pack Santa Cruz" data-price="20" data-image="assets/images/pack.png">
+                data-name="Four Pack Santa Cruz" data-price="20" data-image="assets/images/pack.webp">
                 <div class="product-image">
-                    <img src="assets/images/pack.png" alt="Four Pack de cervezas Santa Cruz Brewery">
+                    <img src="assets/images/pack.webp" alt="Four Pack de cervezas Santa Cruz Brewery" loading="lazy" decoding="async">
                     <span class="product-badge">Para compartir</span>
                 </div>
                 <div class="product-info">
@@ -526,9 +527,9 @@
             </article>
 
             <article class="product-card product-card--apparel" data-category="indumentaria" data-id="camiseta-clasica"
-                data-name="Camiseta Tortuga Santa Cruz" data-price="25" data-image="assets/images/2.png">
+                data-name="Camiseta Tortuga Santa Cruz" data-price="25" data-image="assets/images/2.webp">
                 <div class="product-image">
-                    <img src="assets/images/2.png" alt="Diseño Tortuga Santa Cruz Brewery para camiseta">
+                    <img src="assets/images/2.webp" alt="Diseño Tortuga Santa Cruz Brewery para camiseta" loading="lazy" decoding="async">
                     <span class="product-badge">Indumentaria</span>
                 </div>
                 <div class="product-info">
@@ -546,9 +547,9 @@
 
             <article class="product-card product-card--apparel product-card--apparel-light" data-category="indumentaria"
                 data-id="camiseta-galapagos" data-name="Camiseta First Beer Galápagos" data-price="25"
-                data-image="assets/images/3.png">
+                data-image="assets/images/3.webp">
                 <div class="product-image">
-                    <img src="assets/images/3.png" alt="Diseño First Beer Brewed in Galápagos para camiseta">
+                    <img src="assets/images/3.webp" alt="Diseño First Beer Brewed in Galápagos para camiseta" loading="lazy" decoding="async">
                     <span class="product-badge">Indumentaria</span>
                 </div>
                 <div class="product-info">
@@ -566,9 +567,9 @@
 
             <article class="product-card product-card--apparel product-card--apparel-light" data-category="indumentaria"
                 data-id="camiseta-logo" data-name="Camiseta Logo Santa Cruz" data-price="25"
-                data-image="assets/images/1.png">
+                data-image="assets/images/1.webp">
                 <div class="product-image">
-                    <img src="assets/images/1.png" alt="Diseño clásico Santa Cruz Brewery para camiseta">
+                    <img src="assets/images/1.webp" alt="Diseño clásico Santa Cruz Brewery para camiseta" loading="lazy" decoding="async">
                     <span class="product-badge">Indumentaria</span>
                 </div>
                 <div class="product-info">
@@ -588,7 +589,7 @@
                 data-id="gorra-tortuga" data-name="Gorra Tortuga Santa Cruz" data-price="25"
                 data-image="assets/images/gorra-santa-cruz.webp">
                 <div class="product-image">
-                    <img src="assets/images/gorra-santa-cruz.webp" alt="Gorras Santa Cruz Brewery con diseño de tortuga">
+                    <img src="assets/images/gorra-santa-cruz.webp" alt="Gorras Santa Cruz Brewery con diseño de tortuga" loading="lazy" decoding="async">
                     <span class="product-badge">Nuevo</span>
                 </div>
                 <div class="product-info">
@@ -706,8 +707,8 @@
     <footer class="footer">
         <div class="footer-container">
             <div class="footer-brand">
-                <img src="assets/images/firstwhite.png" alt="Santa Cruz Brewery"
-                    style="height:60px; margin-bottom:12px;">
+                <img src="assets/images/firstwhite.webp" alt="Santa Cruz Brewery"
+                    class="footer-logo" width="4146" height="1013" loading="lazy" decoding="async">
                 <p>Cervezas artesanales de calidad premium.<br>Primera cervecería de Galápagos.</p>
             </div>
             <div class="footer-links">
