@@ -389,16 +389,35 @@ h6 {
 /* HERO IMAGE */
 
 .hero {
+    --home-hero-image: url("assets/images/portada.webp");
     height: 100vh;
     background-image:
         linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
-        url("assets/images/portada.webp");
+        var(--home-hero-image);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+@media (max-aspect-ratio: 3/4) and ((max-width: 600px) and (max-height: 950px)) {
+    .hero {
+        --home-hero-image: url("assets/images/portada-vertical-pantalla.webp");
+    }
+}
+
+@media (max-aspect-ratio: 3/4) and (not ((max-width: 600px) and (max-height: 950px))) {
+    .hero {
+        --home-hero-image: url("assets/images/portada-vertical.webp");
+    }
+}
+
+@media (not (max-aspect-ratio: 3/4)) and ((max-width: 1600px) and (max-height: 1000px) and (max-resolution: 1.25dppx)) {
+    .hero {
+        --home-hero-image: url("assets/images/portada-pantalla.webp");
+    }
 }
 
 .hero-logo {
@@ -3244,11 +3263,18 @@ body.cart-open {
 
 /* RESTAURANTE */
 .restaurant-hero {
+    --restaurant-hero-image: url('assets/images/restaurante/res4.jpg');
     min-height: 86vh;
     background-image: linear-gradient(90deg, rgba(9, 8, 6, 0.82) 0%, rgba(9, 8, 6, 0.42) 52%, rgba(9, 8, 6, 0.2) 100%),
-        url('assets/images/restaurante/res4.jpg');
+        var(--restaurant-hero-image);
     background-position: center 57%;
     background-size: cover;
+}
+
+@media (((max-width: 600px) and (max-height: 950px)) or ((max-width: 1600px) and (max-height: 1000px) and (max-resolution: 1.25dppx))) {
+    .restaurant-hero {
+        --restaurant-hero-image: url("assets/images/restaurante/res4-pantalla.webp");
+    }
 }
 
 .restaurant-hero-content {
@@ -3624,9 +3650,10 @@ body.cart-open {
 
 /* VISITA A LA PLANTA */
 .plant-hero {
+    --plant-hero-image: url('assets/images/planta/planta6.jpg?v=original');
     min-height: 92vh;
     background-image: linear-gradient(90deg, rgba(8, 13, 8, 0.88) 0%, rgba(8, 13, 8, 0.55) 48%, rgba(8, 13, 8, 0.2) 100%),
-        url('assets/images/planta/planta6.jpg?v=original');
+        var(--plant-hero-image);
     background-position: center 52%;
     background-size: cover;
 }
@@ -3636,10 +3663,16 @@ body.cart-open {
         --plant-photo-width: min(72%, 1326px);
         background-color: #080d08;
         background-image: linear-gradient(90deg, #080d08, rgba(8, 13, 8, 0.55) 35%, rgba(8, 13, 8, 0.15)),
-            url('assets/images/planta/planta6.jpg?v=original');
+            var(--plant-hero-image);
         background-position: right center, right 52%;
         background-size: var(--plant-photo-width) 100%, var(--plant-photo-width) auto;
         background-repeat: no-repeat;
+    }
+}
+
+@media (((max-width: 600px) and (max-height: 950px)) or ((max-width: 1600px) and (max-height: 1000px) and (max-resolution: 1.25dppx))) {
+    .plant-hero {
+        --plant-hero-image: url("assets/images/planta/planta6-pantalla.webp");
     }
 }
 
