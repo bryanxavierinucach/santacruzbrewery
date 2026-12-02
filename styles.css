@@ -3626,7 +3626,7 @@ body.cart-open {
 .plant-hero {
     min-height: 92vh;
     background-image: linear-gradient(90deg, rgba(8, 13, 8, 0.88) 0%, rgba(8, 13, 8, 0.55) 48%, rgba(8, 13, 8, 0.2) 100%),
-        url('assets/images/planta/planta6.jpg');
+        url('assets/images/planta/planta6.jpg?v=original');
     background-position: center 52%;
     background-size: cover;
 }
@@ -3636,7 +3636,7 @@ body.cart-open {
         --plant-photo-width: min(72%, 1326px);
         background-color: #080d08;
         background-image: linear-gradient(90deg, #080d08, rgba(8, 13, 8, 0.55) 35%, rgba(8, 13, 8, 0.15)),
-            url('assets/images/planta/planta6.jpg');
+            url('assets/images/planta/planta6.jpg?v=original');
         background-position: right center, right 52%;
         background-size: var(--plant-photo-width) 100%, var(--plant-photo-width) auto;
         background-repeat: no-repeat;
