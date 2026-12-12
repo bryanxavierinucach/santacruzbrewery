@@ -72,7 +72,6 @@ h6 {
 }
 
 .btn-cta,
-.btn-submit,
 .btn-add-cart,
 .plant-action-button,
 .restaurant-contact-button,
@@ -83,7 +82,6 @@ h6 {
 }
 
 .btn-cta::after,
-.btn-submit::after,
 .btn-add-cart::after,
 .plant-action-button::after,
 .restaurant-contact-button::after,
@@ -102,7 +100,6 @@ h6 {
 }
 
 .btn-cta:hover::after,
-.btn-submit:hover::after,
 .btn-add-cart:hover::after,
 .plant-action-button:hover::after,
 .restaurant-contact-button:hover::after,
@@ -318,7 +315,7 @@ h6 {
     position: relative;
     z-index: 2;
     text-align: center;
-    padding: 60px 20px 30px;
+    padding: clamp(36px, 5vw, 72px) 20px 16px;
 }
 
 .hero-art-title {
@@ -341,56 +338,11 @@ h6 {
 }
 
 .hero-art-image {
+    display: block;
     width: 100%;
-    height: 50vh;
-    background-size: contain;
-    background-position: center bottom;
-    background-repeat: no-repeat;
+    height: auto;
     position: relative;
     z-index: 1;
-    isolation: isolate;
-}
-
-@media screen and (min-width: 768px) {
-    .hero-art-image {
-        height: 70vh;
-    }
-
-    .hero-art-content {
-        padding: 80px 40px 20px;
-    }
-}
-
-@media screen and (min-width: 1024px) {
-    .hero-art {
-        /* On desktop, make it truly dramatic: full-screen */
-        display: grid;
-        grid-template-rows: auto 1fr;
-    }
-
-    .hero-art-image {
-        height: 88vh;
-    }
-
-    .hero-art-content {
-        padding: 90px 60px 0;
-    }
-}
-
-.hero-art-image--68825 {
-    background-image: none;
-}
-
-.hero-art-image--68825::before {
-    content: none;
-}
-
-.hero-art-image--68825::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: url("assets/images/imagenIndex.jpeg") center bottom / contain no-repeat;
 }
 
 /* HERO IMAGE */
@@ -399,7 +351,7 @@ h6 {
     height: 100vh;
     background-image:
         linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
-        url("assets/images/portada.png");
+        url("assets/images/2026/portada.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -935,6 +887,13 @@ h6 {
     transition: color 0.3s ease;
 }
 
+.footer-contact a {
+    color: inherit;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+
 .footer-links a:hover {
     color: #f59e0b;
 }
@@ -957,7 +916,8 @@ h6 {
     gap: 15px;
 }
 
-.social-icons a {
+.social-icons a,
+.social-icon-pending {
     color: #999;
     text-decoration: none;
     font-size: 14px;
@@ -1085,7 +1045,11 @@ h6 {
 
 .contacto {
     padding: clamp(75px, 9vw, 125px) 24px;
-    background: #eee9e0;
+    background: radial-gradient(ellipse at top left, #faf3e6, #ece7de 75%);
+}
+
+.contacto-info .contact-eyebrow {
+    color: #88521a;
 }
 
 .contacto-container {
@@ -1124,21 +1088,26 @@ h6 {
 
 .contact-quick-card {
     display: grid;
-    grid-template-columns: 46px 1fr auto;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
     gap: 14px;
     align-items: center;
     padding: 17px 18px;
-    border: 1px solid #d8d1c5;
-    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid #d4cab9;
+    border-radius: 16px;
+    background: #fffaf2;
     color: #1c211d;
     text-decoration: none;
-    transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .contact-quick-card:hover {
-    border-color: #d78618;
+    border-color: #967044;
     background: #fff;
-    transform: translateX(4px);
+}
+
+.contact-quick-card:focus-visible {
+    outline: 2px solid #214332;
+    outline-offset: 3px;
 }
 
 .contact-quick-card--primary {
@@ -1157,10 +1126,16 @@ h6 {
     width: 42px;
     height: 42px;
     place-items: center;
-    border: 1px solid currentColor;
-    border-radius: 50%;
+    border-radius: 12px;
+    background: #eee5d6;
+    color: #214332;
     font-size: 17px;
     font-weight: 700;
+}
+
+.contact-quick-card--primary .contact-quick-icon {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
 }
 
 .contact-quick-card strong,
@@ -1174,8 +1149,9 @@ h6 {
 }
 
 .contact-quick-card small {
-    color: #77736c;
+    color: #625f57;
     font-size: 12px;
+    overflow-wrap: anywhere;
 }
 
 .contact-quick-card--primary small {
@@ -1227,26 +1203,47 @@ h6 {
 }
 
 .contacto-formulario {
-    padding: clamp(32px, 5vw, 58px);
-    border-top: 5px solid #e99724;
-    background: #fff;
-    box-shadow: 0 24px 70px rgba(39, 34, 25, 0.11);
+    --form-inset: clamp(24px, 4vw, 46px);
+    overflow: hidden;
+    border: 1px solid #d9cdb9;
+    border-radius: 26px;
+    background: #fffcf7;
+    box-shadow: 0 18px 44px rgba(53, 43, 27, 0.1);
 }
 
 .contact-form-heading {
-    margin-bottom: 34px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 30px var(--form-inset) 27px;
+    border-bottom: 3px solid #dfaa54;
+    background: #214332;
+}
+
+.contact-form-heading::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url('assets/images/logo.png') right -22px top 38% / 180px auto no-repeat;
+    opacity: 0.1;
+}
+
+.contact-form-heading .contact-eyebrow {
+    color: #ffd48e;
 }
 
 .contact-form-heading h2 {
     margin: 10px 0 12px;
-    color: #171a17;
+    color: #fff9ed;
     font-family: 'Vhiena', serif;
     font-size: clamp(34px, 4vw, 50px);
-    line-height: 1;
+    line-height: 1.05;
 }
 
 .contact-form-heading p {
-    color: #76716a;
+    max-width: 48ch;
+    color: #f1eadb;
     font-size: 14px;
     line-height: 1.6;
 }
@@ -1254,12 +1251,13 @@ h6 {
 .form-contacto {
     display: flex;
     flex-direction: column;
-    gap: 21px;
+    gap: 20px;
+    padding: 28px var(--form-inset) 32px;
 }
 
 .form-row {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
 }
 
@@ -1270,21 +1268,19 @@ h6 {
 }
 
 .form-group label {
-    color: #343832;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.65px;
-    text-transform: uppercase;
+    color: #243d30;
+    font-size: 13px;
+    font-weight: 600;
 }
 
 .form-group label span {
-    color: #d97706;
+    color: #88521a;
 }
 
 .form-group label small {
     margin-left: 5px;
-    color: #99948b;
-    font-size: 10px;
+    color: #625f57;
+    font-size: 12px;
     font-weight: 500;
     letter-spacing: 0;
     text-transform: none;
@@ -1295,27 +1291,28 @@ h6 {
 .form-group textarea {
     width: 100%;
     padding: 15px 16px;
-    border: 1px solid #dcd8d0;
-    border-radius: 0;
-    background: #fbfaf8;
+    border: 1px solid #ad9e88;
+    border-radius: 12px;
+    background-color: #f8f3ea;
     color: #242823;
     font-family: 'Poppins', sans-serif;
-    font-size: 15px;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    font-size: 16px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-    outline: none;
-    border-color: #d78618;
-    background: #fff;
-    box-shadow: 0 0 0 3px rgba(215, 134, 24, 0.13);
+    outline: 2px solid #346249;
+    outline-offset: 1px;
+    border-color: #346249;
+    background-color: #fff;
 }
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-    color: #aaa69e;
+    color: #6f675c;
+    opacity: 1;
 }
 
 .form-group select {
@@ -1333,8 +1330,8 @@ h6 {
 }
 
 .form-help {
-    color: #8a857d;
-    font-size: 11px;
+    color: #625f57;
+    font-size: 12px;
     line-height: 1.5;
 }
 
@@ -1347,47 +1344,47 @@ h6 {
 }
 
 .btn-submit {
-    display: flex;
-    width: 100%;
-    justify-content: space-between;
+    display: inline-flex;
+    width: fit-content;
+    min-height: 46px;
     align-items: center;
+    gap: 10px;
     margin-top: 2px;
-    padding: 17px 21px;
-    border: 2px solid #1c3025;
-    border-radius: 0;
-    background: #1c3025;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 12px;
+    background: #214332;
     color: #fff;
     cursor: pointer;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
 }
 
-.btn-submit span {
-    font-size: 22px;
+.btn-submit [aria-hidden="true"] {
+    font-size: 17px;
+    line-height: 1;
 }
 
-.btn-submit:hover {
-    background: transparent;
-    color: #1c3025;
-    transform: translateY(-2px);
+.btn-submit:not(:disabled):hover {
+    background: #172f24;
 }
 
-.btn-submit:active {
-    transform: translateY(0);
+.btn-submit:focus-visible {
+    outline: 2px solid #214332;
+    outline-offset: 3px;
 }
 
 .btn-submit:disabled {
     opacity: 0.65;
     cursor: wait;
-    transform: none;
 }
 
 .form-status {
     margin: 0;
     padding: 13px 15px;
+    border-radius: 10px;
     font-size: 13px;
     font-weight: 600;
     line-height: 1.55;
@@ -1443,14 +1440,18 @@ h6 {
     }
 
     .contacto-formulario {
-        padding: 31px 21px;
+        --form-inset: 18px;
+        border-radius: 20px;
     }
 }
 
 /* HERO ABOUT - Sobre Nosotros */
 
 .hero-about {
-    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    background:
+        linear-gradient(rgba(13, 22, 16, 0.51), rgba(13, 22, 16, 0.57)),
+        url('assets/images/2026/portada-nosotros.jpg') 68% 54% / cover no-repeat,
+        #19231b;
 }
 
 .hero-subtitle {
@@ -1891,13 +1892,14 @@ h6 {
 
 .hero-shop {
     background:
-        linear-gradient(90deg, rgba(15, 11, 8, 0.98) 0%, rgba(15, 11, 8, 0.9) 48%, rgba(15, 11, 8, 0.38) 100%),
-        url("assets/images/pack.png") calc(50% + 390px) 62% / 430px auto no-repeat,
+        linear-gradient(rgba(15, 11, 8, 0.46), rgba(15, 11, 8, 0.30)),
+        url("assets/images/2026/tienda.jpg") center 60% / cover no-repeat,
         #17110d;
 }
 
 .hero-shop .hero-simple-content {
     max-width: 780px;
+    text-shadow: 0 2px 8px rgba(15, 11, 8, 0.65);
 }
 
 .hero-shop .hero-simple-content p {
@@ -2849,10 +2851,6 @@ body.cart-open {
 }
 
 @media (max-width: 768px) {
-    .hero-shop {
-        background: linear-gradient(135deg, #17110d, #2e2118);
-    }
-
     .shop-filters {
         top: var(--shop-header-height, 120px);
         padding: 14px 12px;
@@ -3039,7 +3037,15 @@ body.cart-open {
 /* BEERS PAGE */
 
 .hero-beers {
-    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    background:
+        linear-gradient(rgba(26, 15, 8, 0.32), rgba(26, 15, 8, 0.52)),
+        url('assets/images/2026/four-pack.png') center / min(115%, 90vh) auto no-repeat,
+        radial-gradient(ellipse at center, #765233, #22160f 80%);
+}
+
+.hero-about .hero-simple-content,
+.hero-beers .hero-simple-content {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
 }
 
 .beers-page {
@@ -3057,6 +3063,15 @@ body.cart-open {
     gap: 70px;
     border-bottom: 1px solid rgba(26, 26, 26, 0.12);
     scroll-margin-top: 110px;
+}
+
+.beer-detail--text-only {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.beer-detail--text-only .beer-detail-content {
+    max-width: 660px;
 }
 
 .beer-detail--reverse .beer-detail-art {
@@ -3250,7 +3265,7 @@ body.cart-open {
 .restaurant-hero {
     min-height: 86vh;
     background-image: linear-gradient(90deg, rgba(9, 8, 6, 0.82) 0%, rgba(9, 8, 6, 0.42) 52%, rgba(9, 8, 6, 0.2) 100%),
-        url('assets/images/restaurante/res4.jpg');
+        url('assets/images/2026/pub-vista.jpg');
     background-position: center 57%;
     background-size: cover;
 }
@@ -3374,6 +3389,10 @@ body.cart-open {
     transition: transform 0.7s ease;
 }
 
+.restaurant-photo--terrace img {
+    object-position: 14% center;
+}
+
 .restaurant-photo:hover img,
 .food-photo:hover img {
     transform: scale(1.035);
@@ -3420,7 +3439,7 @@ body.cart-open {
     padding: clamp(70px, 10vw, 130px) max(30px, calc((100vw - 1200px) / 2));
     color: #fff;
     background-image: linear-gradient(90deg, rgba(8, 7, 6, 0.92) 0%, rgba(8, 7, 6, 0.58) 48%, rgba(8, 7, 6, 0.18) 100%),
-        url('assets/images/restaurante/res10.jpg');
+        url('assets/images/2026/musica-en-vivo.jpg');
     background-position: center;
     background-size: cover;
 }
@@ -3429,6 +3448,19 @@ body.cart-open {
     position: relative;
     z-index: 1;
     max-width: 650px;
+}
+
+.restaurant-music-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-auto-rows: clamp(260px, 42vw, 500px);
+    gap: 12px;
+    padding: 12px max(12px, calc((100vw - 1240px) / 2));
+    background: #15120f;
+}
+
+.restaurant-music-gallery img {
+    object-position: center 38%;
 }
 
 .restaurant-groups {
@@ -3579,7 +3611,15 @@ body.cart-open {
 
     .restaurant-collage--two .restaurant-photo:last-child {
         grid-column: 1 / 3;
-        height: 220px;
+        height: auto;
+    }
+
+    .restaurant-collage--two {
+        grid-template-rows: 360px auto;
+    }
+
+    .restaurant-photo--terrace img {
+        height: auto;
     }
 
     .restaurant-food-gallery {
@@ -3594,6 +3634,11 @@ body.cart-open {
     .restaurant-music {
         min-height: 680px;
         background-position: 63% center;
+    }
+
+    .restaurant-music-gallery {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 300px;
     }
 
     .restaurant-menu-download {
@@ -3612,8 +3657,8 @@ body.cart-open {
 .plant-hero {
     min-height: 92vh;
     background-image: linear-gradient(90deg, rgba(8, 13, 8, 0.88) 0%, rgba(8, 13, 8, 0.55) 48%, rgba(8, 13, 8, 0.2) 100%),
-        url('assets/images/planta/planta6.jpg');
-    background-position: center 52%;
+        url('assets/images/2026/portada-planta.jpg');
+    background-position: center 58%;
     background-size: cover;
 }
 
