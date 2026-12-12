@@ -6,9 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Restaurante - Santa Cruz Brewery</title>
     <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"
-        rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"></noscript>
     <script src="animations.js" defer></script>
     <script>
         window.addEventListener('scroll', function () {
@@ -46,8 +47,8 @@
     <header class="header">
         <div class="container">
             <a href="index.html" class="logo">
-                <img src="assets/images/firstwhite.webp" alt="Santa Cruz Brewery" class="logo-img logo-img--dark">
-                <img src="assets/images/First.webp" alt="Santa Cruz Brewery" class="logo-img logo-img--light">
+                <img src="assets/images/firstwhite.webp" width="320" height="78" alt="Santa Cruz Brewery" class="logo-img logo-img--dark">
+                <img src="assets/images/First.webp" width="320" height="71" alt="Santa Cruz Brewery" class="logo-img logo-img--light">
             </a>
 
             <nav class="menu">
@@ -70,9 +71,12 @@
 
     <main>
         <section class="hero-simple restaurant-hero">
-            <img class="section-cover" src="assets/images/2026/pub-vista-1920.webp"
-                srcset="assets/images/2026/pub-vista-960.webp 960w, assets/images/2026/pub-vista-1920.webp 1920w"
-                sizes="100vw" alt="" fetchpriority="high">
+            <picture>
+                <source media="(max-width: 600px) and (orientation: portrait)" srcset="assets/images/2026/pub-vista-movil.webp">
+                <img class="section-cover" src="assets/images/2026/pub-vista-1920.webp"
+                    srcset="assets/images/2026/pub-vista-960.webp 960w, assets/images/2026/pub-vista-1920.webp 1920w"
+                    sizes="100vw" alt="" fetchpriority="high">
+            </picture>
             <div class="hero-simple-content restaurant-hero-content">
                 <span class="restaurant-eyebrow">Santa Cruz Brewery · Galápagos</span>
                 <h1>Gastro Pub<br>frente al mar</h1>
@@ -90,11 +94,13 @@
             </div>
             <div class="restaurant-collage restaurant-collage--two">
                 <figure class="restaurant-photo restaurant-photo--tall">
-                    <img src="assets/images/2026/portada-restaurante.webp" alt="Pareja con cervezas artesanales en el pub"
+                    <img src="assets/images/2026/portada-restaurante.webp"
+                        srcset="assets/images/2026/portada-restaurante-800.webp 800w, assets/images/2026/portada-restaurante.webp 1440w" sizes="auto, 100vw" alt="Pareja con cervezas artesanales en el pub"
                         width="1440" height="960" loading="lazy" decoding="async">
                 </figure>
                 <figure class="restaurant-photo restaurant-photo--terrace">
-                    <img src="assets/images/2026/copa-terraza.webp" alt="Copa de cerveza artesanal junto a la terraza"
+                    <img src="assets/images/2026/copa-terraza.webp"
+                        srcset="assets/images/2026/copa-terraza-800.webp 800w, assets/images/2026/copa-terraza.webp 1440w" sizes="auto, 100vw" alt="Copa de cerveza artesanal junto a la terraza"
                         width="1440" height="960" loading="lazy" decoding="async">
                 </figure>
             </div>
@@ -111,15 +117,18 @@
             </div>
             <div class="restaurant-collage restaurant-collage--three">
                 <figure class="restaurant-photo restaurant-photo--wide">
-                    <img src="assets/images/2026/grupo-pub.webp" alt="Grupo de visitantes en el pub"
+                    <img src="assets/images/2026/grupo-pub.webp"
+                        srcset="assets/images/2026/grupo-pub-800.webp 800w, assets/images/2026/grupo-pub.webp 1440w" sizes="auto, 100vw" alt="Grupo de visitantes en el pub"
                         width="1440" height="960" loading="lazy" decoding="async">
                 </figure>
                 <figure class="restaurant-photo">
-                    <img src="assets/images/2026/mesa-pub.webp" alt="Amigas brindando en el pub"
+                    <img src="assets/images/2026/mesa-pub.webp"
+                        srcset="assets/images/2026/mesa-pub-800.webp 800w, assets/images/2026/mesa-pub.webp 1440w" sizes="auto, 100vw" alt="Amigas brindando en el pub"
                         width="1440" height="1440" loading="lazy" decoding="async">
                 </figure>
                 <figure class="restaurant-photo">
-                    <img src="assets/images/2026/coctel-cobre.webp" alt="Coctel con limón servido en una taza de cobre"
+                    <img src="assets/images/2026/coctel-cobre.webp"
+                        srcset="assets/images/2026/coctel-cobre-800.webp 800w, assets/images/2026/coctel-cobre.webp 1440w" sizes="auto, 100vw" alt="Coctel con limón servido en una taza de cobre"
                         width="1440" height="1152" loading="lazy" decoding="async">
                 </figure>
             </div>
@@ -141,59 +150,73 @@
 
             <div class="restaurant-food-gallery">
                 <figure class="food-photo food-photo--large">
-                    <img src="assets/images/2026/plato-para-compartir.webp" alt="Plato para compartir acompañado de cerveza artesanal"
+                    <img src="assets/images/2026/plato-para-compartir.webp"
+                        srcset="assets/images/2026/plato-para-compartir-800.webp 800w, assets/images/2026/plato-para-compartir.webp 1152w" sizes="auto, 100vw" alt="Plato para compartir acompañado de cerveza artesanal"
                         width="1152" height="1440" loading="lazy" decoding="async">
                 </figure>
                 <figure class="food-photo">
-                    <img src="assets/images/2026/tortillas.webp" alt="Plato salteado con tortillas y acompañamientos"
+                    <img src="assets/images/2026/tortillas.webp"
+                        srcset="assets/images/2026/tortillas-800.webp 800w, assets/images/2026/tortillas.webp 1440w" sizes="auto, 100vw" alt="Plato salteado con tortillas y acompañamientos"
                         width="1440" height="810" loading="lazy" decoding="async">
                 </figure>
                 <figure class="food-photo">
-                    <img src="assets/images/2026/camarones.webp" alt="Camarones servidos sobre una ensalada"
+                    <img src="assets/images/2026/camarones.webp"
+                        srcset="assets/images/2026/camarones-800.webp 800w, assets/images/2026/camarones.webp 1152w" sizes="auto, 100vw" alt="Camarones servidos sobre una ensalada"
                         width="1152" height="1440" loading="lazy" decoding="async">
                 </figure>
                 <figure class="food-photo food-photo--wide">
-                    <img src="assets/images/2026/hamburguesa.webp" alt="Hamburguesa servida con papas y salsas"
+                    <img src="assets/images/2026/hamburguesa.webp"
+                        srcset="assets/images/2026/hamburguesa-800.webp 800w, assets/images/2026/hamburguesa.webp 1440w" sizes="auto, 100vw" alt="Hamburguesa servida con papas y salsas"
                         width="1440" height="1152" loading="lazy" decoding="async">
                 </figure>
                 <figure class="food-photo food-photo--wide">
-                    <img src="assets/images/2026/alitas.webp" alt="Alitas glaseadas con papas y salsas"
+                    <img src="assets/images/2026/alitas.webp"
+                        srcset="assets/images/2026/alitas-800.webp 800w, assets/images/2026/alitas.webp 1028w" sizes="auto, 100vw" alt="Alitas glaseadas con papas y salsas"
                         width="1028" height="1440" loading="lazy" decoding="async">
                 </figure>
                 <figure class="food-photo">
-                    <img src="assets/images/2026/plato-mariscos.webp" alt="Plato de mariscos con guarniciones"
+                    <img src="assets/images/2026/plato-mariscos.webp"
+                        srcset="assets/images/2026/plato-mariscos-800.webp 800w, assets/images/2026/plato-mariscos.webp 1152w" sizes="auto, 100vw" alt="Plato de mariscos con guarniciones"
                         width="1152" height="1440" loading="lazy" decoding="async">
                 </figure>
                 <figure class="food-photo">
-                    <img src="assets/images/2026/camarones-y-salsa.webp" alt="Camarones con salsa servida desde una jarra"
+                    <img src="assets/images/2026/camarones-y-salsa.webp"
+                        srcset="assets/images/2026/camarones-y-salsa-800.webp 800w, assets/images/2026/camarones-y-salsa.webp 1152w" sizes="auto, 100vw" alt="Camarones con salsa servida desde una jarra"
                         width="1152" height="1440" loading="lazy" decoding="async">
                 </figure>
                 <figure class="food-photo food-photo--wide">
-                    <img src="assets/images/2026/cerveza-y-camarones.webp" alt="Cerveza artesanal junto a un plato de camarones"
+                    <img src="assets/images/2026/cerveza-y-camarones.webp"
+                        srcset="assets/images/2026/cerveza-y-camarones-800.webp 800w, assets/images/2026/cerveza-y-camarones.webp 1440w" sizes="auto, 100vw" alt="Cerveza artesanal junto a un plato de camarones"
                         width="1440" height="1152" loading="lazy" decoding="async">
                 </figure>
                 <figure class="food-photo">
-                    <img src="assets/images/2026/mesa-para-compartir.webp" alt="Platos con guarniciones y salsas para compartir"
+                    <img src="assets/images/2026/mesa-para-compartir.webp"
+                        srcset="assets/images/2026/mesa-para-compartir-800.webp 800w, assets/images/2026/mesa-para-compartir.webp 810w" sizes="auto, 100vw" alt="Platos con guarniciones y salsas para compartir"
                         width="810" height="1440" loading="lazy" decoding="async">
                 </figure>
                 <figure class="food-photo">
-                    <img src="assets/images/2026/pulpo.webp" alt="Pulpo servido en un plato oscuro"
+                    <img src="assets/images/2026/pulpo.webp"
+                        srcset="assets/images/2026/pulpo-800.webp 800w, assets/images/2026/pulpo.webp 1152w" sizes="auto, 100vw" alt="Pulpo servido en un plato oscuro"
                         width="1152" height="1440" loading="lazy" decoding="async">
                 </figure>
                 <figure class="food-photo">
-                    <img src="assets/images/2026/hamburguesa-y-cerveza.webp" alt="Hamburguesa con papas y una cerveza Santa Cruz"
+                    <img src="assets/images/2026/hamburguesa-y-cerveza.webp"
+                        srcset="assets/images/2026/hamburguesa-y-cerveza-800.webp 800w, assets/images/2026/hamburguesa-y-cerveza.webp 1440w" sizes="auto, 100vw" alt="Hamburguesa con papas y una cerveza Santa Cruz"
                         width="1440" height="1152" loading="lazy" decoding="async">
                 </figure>
                 <figure class="food-photo">
-                    <img src="assets/images/2026/nachos.webp" alt="Nachos acompañados de salsas"
+                    <img src="assets/images/2026/nachos.webp"
+                        srcset="assets/images/2026/nachos-800.webp 800w, assets/images/2026/nachos.webp 1152w" sizes="auto, 100vw" alt="Nachos acompañados de salsas"
                         width="1152" height="1440" loading="lazy" decoding="async">
                 </figure>
                 <figure class="food-photo">
-                    <img src="assets/images/2026/coctel-verde.webp" alt="Coctel con rodajas de limón y pepino"
+                    <img src="assets/images/2026/coctel-verde.webp"
+                        srcset="assets/images/2026/coctel-verde-800.webp 800w, assets/images/2026/coctel-verde.webp 810w" sizes="auto, 100vw" alt="Coctel con rodajas de limón y pepino"
                         width="810" height="1440" loading="lazy" decoding="async">
                 </figure>
                 <figure class="food-photo">
-                    <img src="assets/images/2026/coctel-rojo.webp" alt="Coctel rojo con hielo y cítricos"
+                    <img src="assets/images/2026/coctel-rojo.webp"
+                        srcset="assets/images/2026/coctel-rojo-800.webp 800w, assets/images/2026/coctel-rojo.webp 810w" sizes="auto, 100vw" alt="Coctel rojo con hielo y cítricos"
                         width="810" height="1440" loading="lazy" decoding="async">
                 </figure>
             </div>
@@ -213,11 +236,13 @@
 
         <div class="restaurant-music-gallery">
                 <figure class="restaurant-photo">
-                    <img src="assets/images/2026/cantante-pub.webp" alt="Cantante con micrófono durante una presentación en el pub"
+                    <img src="assets/images/2026/cantante-pub.webp"
+                        srcset="assets/images/2026/cantante-pub-800.webp 800w, assets/images/2026/cantante-pub.webp 960w" sizes="auto, 100vw" alt="Cantante con micrófono durante una presentación en el pub"
                         width="960" height="1440" loading="lazy" decoding="async">
                 </figure>
                 <figure class="restaurant-photo">
-                    <img src="assets/images/2026/banda-pub.webp" alt="Banda interpretando música en vivo en el pub"
+                    <img src="assets/images/2026/banda-pub.webp"
+                        srcset="assets/images/2026/banda-pub-800.webp 800w, assets/images/2026/banda-pub.webp 1440w" sizes="auto, 100vw" alt="Banda interpretando música en vivo en el pub"
                         width="1440" height="960" loading="lazy" decoding="async">
                 </figure>
         </div>
@@ -241,7 +266,7 @@
     <footer class="footer">
         <div class="footer-container">
             <div class="footer-brand">
-                <img src="assets/images/firstwhite.webp" alt="Santa Cruz Brewery"
+                <img src="assets/images/firstwhite.webp" width="320" height="78" alt="Santa Cruz Brewery"
                     style="height:60px; margin-bottom:12px;" loading="lazy" decoding="async">
                 <p>Elaborado con ❤ en Galápagos.</p>
             </div>

@@ -6,9 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sobre Nosotros - Santa Cruz Brewery</title>
     <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"
-        rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"></noscript>
     <script src="animations.js" defer></script>
     <script>
         window.addEventListener('scroll', function () {
@@ -50,8 +51,8 @@
     <header class="header">
         <div class="container">
             <a href="index.html" class="logo">
-                <img src="assets/images/firstwhite.png" alt="Santa Cruz Brewery" class="logo-img logo-img--dark">
-                <img src="assets/images/First.png" alt="Santa Cruz Brewery" class="logo-img logo-img--light">
+                <img src="assets/images/firstwhite.webp" width="320" height="78" alt="Santa Cruz Brewery" class="logo-img logo-img--dark">
+                <img src="assets/images/First.webp" width="320" height="71" alt="Santa Cruz Brewery" class="logo-img logo-img--light">
             </a>
 
             <nav class="menu">
@@ -73,6 +74,9 @@
     </header>
 
     <section class="hero-simple hero-about">
+        <img class="section-cover" src="assets/images/2026/portada-nosotros-1920.webp"
+            srcset="assets/images/2026/portada-nosotros-960.webp 960w, assets/images/2026/portada-nosotros-1920.webp 1920w"
+            sizes="100vw" alt="" fetchpriority="high">
         <div class="hero-simple-content">
             <span class="hero-subtitle">Nuestra Historia</span>
             <h1>Sobre Nosotros</h1>
@@ -88,7 +92,8 @@
                 <p style="text-align: justify;">Desde 2022 hemos conseguido 45 medallas en competencias cerveceras nacionales e internacionales. Estos reconocimientos reflejan la calidad y la innovación de nuestras cervezas.</p>
             </div>
             <div class="about-image">
-                <img src="assets/images/cerveza1.webp" loading="lazy"
+                <img src="assets/images/cerveza1.webp" width="2560" height="1731"
+                        srcset="assets/images/cerveza1-800.webp 800w, assets/images/cerveza1.webp 2560w" sizes="auto, 100vw" loading="lazy"
                     alt="Cervezas de Santa Cruz Brewery en Galápagos">
             </div>
         </div>
@@ -203,7 +208,7 @@
     <footer class="footer">
         <div class="footer-container">
             <div class="footer-brand">
-                <img src="assets/images/firstwhite.png" alt="Santa Cruz Brewery"
+                <img src="assets/images/firstwhite.webp" alt="Santa Cruz Brewery"
                     style="height:60px; margin-bottom:12px;">
                 <p>Elaborado con ❤ en Galápagos.</p>
             </div>

@@ -1260,7 +1260,7 @@ h6 {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: url('assets/images/logo.png') right -22px top 38% / 180px auto no-repeat;
+    background: url('assets/images/logo.webp') right -22px top 38% / 180px auto no-repeat;
     opacity: 0.1;
 }
 
@@ -1483,10 +1483,9 @@ h6 {
 /* HERO ABOUT - Sobre Nosotros */
 
 .hero-about {
-    background:
-        linear-gradient(rgba(13, 22, 16, 0.51), rgba(13, 22, 16, 0.57)),
-        url('assets/images/2026/portada-nosotros.jpg') 68% 54% / cover no-repeat,
-        #19231b;
+    background: #19231b;
+    --section-cover-position: 68% 54%;
+    --section-cover-overlay: linear-gradient(rgba(13, 22, 16, 0.51), rgba(13, 22, 16, 0.57));
 }
 
 .hero-subtitle {
@@ -1926,10 +1925,9 @@ h6 {
 /* SHOP PAGE */
 
 .hero-shop {
-    background:
-        linear-gradient(rgba(15, 11, 8, 0.46), rgba(15, 11, 8, 0.30)),
-        url("assets/images/2026/tienda.jpg") center 60% / cover no-repeat,
-        #17110d;
+    background: #17110d;
+    --section-cover-position: center 60%;
+    --section-cover-overlay: linear-gradient(rgba(15, 11, 8, 0.46), rgba(15, 11, 8, 0.30));
 }
 
 .hero-shop .hero-simple-content {
@@ -3074,7 +3072,7 @@ body.cart-open {
 .hero-beers {
     background:
         linear-gradient(rgba(26, 15, 8, 0.32), rgba(26, 15, 8, 0.52)),
-        url('assets/images/2026/four-pack.png') center / min(115%, 90vh) auto no-repeat,
+        url('assets/images/2026/four-pack.webp') center / min(115%, 90vh) auto no-repeat,
         radial-gradient(ellipse at center, #765233, #22160f 80%);
 }
 
@@ -3305,6 +3303,8 @@ body.cart-open {
     object-position: var(--section-cover-position, center);
 }
 
+.hero-about::before,
+.hero-shop::before,
 .restaurant-hero::before,
 .plant-hero::before,
 .restaurant-music::before {
@@ -3316,6 +3316,8 @@ body.cart-open {
     background: var(--section-cover-overlay);
 }
 
+.hero-about .hero-simple-content,
+.hero-shop .hero-simple-content,
 .restaurant-hero-content,
 .plant-hero-content,
 .restaurant-music-content {

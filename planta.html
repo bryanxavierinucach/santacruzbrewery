@@ -8,9 +8,10 @@
         content="Vive el tour cervecero de Santa Cruz Brewery en Galápagos: historia, elaboración, degustación y experiencias para grupos.">
     <title>Visita a la Planta - Santa Cruz Brewery</title>
     <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"
-        rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"></noscript>
     <script src="animations.js" defer></script>
     <script>
         window.addEventListener('scroll', function () {
@@ -45,8 +46,8 @@
     <header class="header">
         <div class="container">
             <a href="index.html" class="logo">
-                <img src="assets/images/firstwhite.webp" alt="Santa Cruz Brewery" class="logo-img logo-img--dark">
-                <img src="assets/images/First.webp" alt="Santa Cruz Brewery" class="logo-img logo-img--light">
+                <img src="assets/images/firstwhite.webp" width="320" height="78" alt="Santa Cruz Brewery" class="logo-img logo-img--dark">
+                <img src="assets/images/First.webp" width="320" height="71" alt="Santa Cruz Brewery" class="logo-img logo-img--light">
             </a>
 
             <nav class="menu">
@@ -69,9 +70,12 @@
 
     <main>
         <section class="hero-simple plant-hero">
-            <img class="section-cover" src="assets/images/2026/portada-planta-1920.webp"
-                srcset="assets/images/2026/portada-planta-960.webp 960w, assets/images/2026/portada-planta-1920.webp 1920w"
-                sizes="100vw" alt="" fetchpriority="high">
+            <picture>
+                <source media="(max-width: 600px) and (orientation: portrait)" srcset="assets/images/2026/portada-planta-movil.webp">
+                <img class="section-cover" src="assets/images/2026/portada-planta-1920.webp"
+                    srcset="assets/images/2026/portada-planta-960.webp 960w, assets/images/2026/portada-planta-1920.webp 1920w"
+                    sizes="100vw" alt="" fetchpriority="high">
+            </picture>
             <div class="hero-simple-content plant-hero-content">
                 <span class="plant-eyebrow">Una experiencia hecha en Galápagos</span>
                 <h1>Tour vivencial<br>cervecero</h1>
@@ -83,6 +87,7 @@
         <section class="plant-intro" aria-labelledby="visita-title">
             <div class="plant-intro-photo">
                 <img src="assets/images/planta/planta1.webp"
+                        srcset="assets/images/planta/planta1-800.webp 800w, assets/images/planta/planta1.webp 960w" sizes="auto, 100vw"
                     alt="Visitantes degustando cerveza en el espacio natural de la planta"
                     width="960" height="1440" loading="lazy" decoding="async">
             </div>
@@ -115,15 +120,18 @@
 
             <div class="plant-gallery" aria-label="Momentos del tour cervecero">
                 <figure class="plant-gallery-item plant-gallery-item--wide">
-                    <img src="assets/images/planta/planta2.webp" alt="Explicación del tour a un grupo de visitantes"
+                    <img src="assets/images/planta/planta2.webp"
+                        srcset="assets/images/planta/planta2-800.webp 800w, assets/images/planta/planta2.webp 1440w" sizes="auto, 100vw" alt="Explicación del tour a un grupo de visitantes"
                     width="1440" height="960" loading="lazy" decoding="async">
                 </figure>
                 <figure class="plant-gallery-item">
-                    <img src="assets/images/planta/planta5.webp" alt="Visitantes con cervezas Santa Cruz Brewery"
+                    <img src="assets/images/planta/planta5.webp"
+                        srcset="assets/images/planta/planta5-800.webp 800w, assets/images/planta/planta5.webp 810w" sizes="auto, 100vw" alt="Visitantes con cervezas Santa Cruz Brewery"
                     width="810" height="1440" loading="lazy" decoding="async">
                 </figure>
                 <figure class="plant-gallery-item">
-                    <img src="assets/images/planta/planta7.webp" alt="Grupo al finalizar el tour cervecero"
+                    <img src="assets/images/planta/planta7.webp"
+                        srcset="assets/images/planta/planta7-800.webp 800w, assets/images/planta/planta7.webp 1440w" sizes="auto, 100vw" alt="Grupo al finalizar el tour cervecero"
                     width="1440" height="1080" loading="lazy" decoding="async">
                 </figure>
             </div>
@@ -132,6 +140,7 @@
         <section class="plant-agencies" aria-labelledby="agencias-title">
             <div class="plant-agencies-photo">
                 <img src="assets/images/planta/planta3.webp"
+                        srcset="assets/images/planta/planta3-800.webp 800w, assets/images/planta/planta3.webp 960w" sizes="auto, 100vw"
                     alt="Grupo disfrutando un almuerzo al aire libre después del tour"
                     width="960" height="1440" loading="lazy" decoding="async">
             </div>
@@ -154,7 +163,7 @@
     <footer class="footer">
         <div class="footer-container">
             <div class="footer-brand">
-                <img src="assets/images/firstwhite.webp" alt="Santa Cruz Brewery"
+                <img src="assets/images/firstwhite.webp" width="320" height="78" alt="Santa Cruz Brewery"
                     style="height:60px; margin-bottom:12px;" loading="lazy" decoding="async">
                 <p>Elaborado con ❤ en Galápagos.</p>
             </div>
