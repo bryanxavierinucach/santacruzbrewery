@@ -360,7 +360,12 @@ h6 {
     opacity: 0.8;
 }
 
-.hero-load-status:not(:empty) {
+[data-loading-image] {
+    position: relative;
+}
+
+.hero-load-status:not(:empty),
+.photo-load-status:not(:empty) {
     position: absolute;
     bottom: 8%;
     z-index: 3;
@@ -375,7 +380,27 @@ h6 {
     pointer-events: none;
 }
 
-.hero-load-status.is-loading::before {
+.photo-load-status:empty {
+    display: none;
+}
+
+.photo-load-status:not(:empty) {
+    left: 50%;
+    bottom: 1.25rem;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 95%;
+}
+
+figure[data-loading-image] .photo-load-status:not(:empty),
+div[data-loading-image] .photo-load-status:not(:empty) {
+    top: 50%;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+}
+
+.hero-load-status.is-loading::before,
+.photo-load-status.is-loading::before {
     content: '';
     width: 16px;
     height: 16px;
@@ -385,7 +410,8 @@ h6 {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .hero-load-status.is-loading::before {
+    .hero-load-status.is-loading::before,
+    .photo-load-status.is-loading::before {
         animation: heroLoading 0.8s linear infinite;
     }
 }
@@ -874,6 +900,10 @@ h6 {
     gap: 40px;
     padding-bottom: 40px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-brand img {
+    width: auto;
 }
 
 .footer-brand h3 {

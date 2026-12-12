@@ -1,5 +1,43 @@
 document.documentElement.classList.add('motion-enabled');
 
+function trackPhoto(frame) {
+    const image = frame.querySelector('img');
+    const status = document.createElement('span');
+    status.className = 'photo-load-status';
+    status.setAttribute('role', 'status');
+    frame.append(status);
+
+    const timer = setTimeout(() => {
+        status.classList.add('is-loading');
+        status.textContent = 'Cargando imagen…';
+    }, 300);
+
+    function updateStatus() {
+        clearTimeout(timer);
+        status.classList.remove('is-loading');
+        status.textContent = image.naturalWidth ? '' : 'No se pudo cargar la imagen.';
+    }
+
+    image.addEventListener('load', updateStatus);
+    image.addEventListener('error', updateStatus);
+    if (image.complete) updateStatus();
+}
+
+const photoFrames = document.querySelectorAll('[data-loading-image]');
+if (photoFrames.length && 'IntersectionObserver' in window) {
+    const photos = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (entry.isIntersecting) {
+                photos.unobserve(entry.target);
+                trackPhoto(entry.target);
+            }
+        }
+    });
+    photoFrames.forEach(frame => photos.observe(frame));
+} else {
+    photoFrames.forEach(trackPhoto);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
