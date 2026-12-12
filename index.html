@@ -6,9 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Santa Cruz Brewery</title>
     <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"
-        rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"></noscript>
     <script src="animations.js" defer></script>
     <script>
         window.addEventListener('scroll', function () {
@@ -50,8 +51,8 @@
     <header class="header">
         <div class="container">
             <a href="index.html" class="logo">
-                <img src="assets/images/firstwhite.png" alt="Santa Cruz Brewery" class="logo-img logo-img--dark">
-                <img src="assets/images/First.png" alt="Santa Cruz Brewery" class="logo-img logo-img--light">
+                <img src="assets/images/firstwhite.webp" alt="Santa Cruz Brewery" width="320" height="78" class="logo-img logo-img--dark">
+                <img src="assets/images/First.webp" alt="Santa Cruz Brewery" width="320" height="71" class="logo-img logo-img--light">
             </a>
 
             <nav class="menu">
@@ -73,8 +74,38 @@
     </header>
 
     <section class="hero">
-        <img src="assets/images/logo.png" alt="Santa Cruz Brewery Logo" class="hero-logo">
+        <picture>
+            <source media="(orientation: portrait) and (max-width: 960px)" srcset="assets/images/2026/portada-movil.webp">
+            <img class="section-cover" src="assets/images/2026/portada-1920.webp" alt="" fetchpriority="high">
+        </picture>
+        <img src="assets/images/logo.webp" alt="Santa Cruz Brewery Logo" class="hero-logo" width="528" height="588">
+        <div class="hero-load-status" role="status"></div>
     </section>
+    <script>
+        (() => {
+            const hero = document.querySelector('.hero');
+            const images = [...hero.querySelectorAll('img')];
+            const status = hero.querySelector('.hero-load-status');
+            const timer = setTimeout(() => {
+                status.classList.add('is-loading');
+                status.textContent = 'Cargando portada…';
+            }, 300);
+
+            function updateStatus() {
+                if (!images.every(image => image.complete)) return;
+                clearTimeout(timer);
+                status.classList.remove('is-loading');
+                status.textContent = images.some(image => !image.naturalWidth)
+                    ? 'No se pudo cargar toda la portada.' : '';
+            }
+
+            images.forEach(image => {
+                image.addEventListener('load', updateStatus);
+                image.addEventListener('error', updateStatus);
+            });
+            updateStatus();
+        })();
+    </script>
     <section class="featured">
 
         <div class="featured-header">
@@ -179,7 +210,7 @@
     <footer class="footer">
         <div class="footer-container">
             <div class="footer-brand">
-                <img src="assets/images/firstwhite.png" alt="Santa Cruz Brewery"
+                <img src="assets/images/firstwhite.webp" alt="Santa Cruz Brewery"
                     style="height:60px; margin-bottom:12px;">
                 <p>Elaborado con ❤ en Galápagos.</p>
             </div>
