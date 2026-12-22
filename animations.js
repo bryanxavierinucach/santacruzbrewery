@@ -1,5 +1,25 @@
 document.documentElement.classList.add('motion-enabled');
 
+const whatsapp = document.createElement('a');
+whatsapp.className = 'whatsapp-float';
+whatsapp.href = 'https://api.whatsapp.com/send/?phone=593984295295&text=Hola+Santa+Cruz+Brewery%2C+quiero+recibir+informaci%C3%B3n.&type=phone_number&app_absent=0';
+whatsapp.target = '_blank';
+whatsapp.rel = 'noopener noreferrer';
+whatsapp.setAttribute('aria-label', 'Contáctanos por WhatsApp (abre en otra pestaña)');
+whatsapp.innerHTML = `
+    <span aria-hidden="true">Contáctanos</span>
+    <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 0a11.8 11.8 0 0 0-10.2 17.7L0 24l6.5-1.7A11.9 11.9 0 1 0 12 0zm0 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.9 1 1-3.8-.3-.4A9.9 9.9 0 1 1 12 21.8z"/>
+        <path d="M9 6.5c-.2-.5-.4-.5-.7-.5h-.6c-.3 0-.6.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3a13.1 13.1 0 0 0 5.2 4.6c1.3.5 1.8.5 2.5.4.8-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4l-2.5-1.3c-.4-.2-.6-.3-.8.1l-.8 1c-.2.3-.4.3-.7.1-1.8-.8-3-1.9-3.8-3.4-.2-.3 0-.5.2-.7l.6-.8c.1-.2.1-.4 0-.6z"/>
+    </svg>`;
+document.body.append(whatsapp);
+
+whatsapp.addEventListener('pointerenter', () => whatsapp.classList.remove('tooltip-dismissed'));
+whatsapp.addEventListener('focus', () => whatsapp.classList.remove('tooltip-dismissed'));
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') whatsapp.classList.add('tooltip-dismissed');
+});
+
 function trackPhoto(frame) {
     const image = frame.querySelector('img');
     const status = document.createElement('span');
