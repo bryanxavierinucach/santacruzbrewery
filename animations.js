@@ -86,9 +86,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
+            const element = entry.target;
+            element.classList.toggle('is-visible', entry.isIntersecting);
+            if (entry.isIntersecting && !element.matches('.beer-detail-art, .beer-detail-content')) {
+                observer.unobserve(element);
+            }
         });
     }, { threshold: 0.12, rootMargin: '0px 0px -45px' });
 

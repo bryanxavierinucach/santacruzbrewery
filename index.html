@@ -183,6 +183,18 @@
                 </a>
             </li>
 
+            <li class="products-item has-glass js-products-item js-shelf-item">
+                <a class="products-item-link" href="cervezas.html#lager" aria-label="Ver descripción de Lager Galapaguense">
+                    <figure class="products-item-art products-item-art--bottle">
+                        <img class="products-item-art-image" src="assets/images/122026/lager-botella.webp" width="800" height="800"
+                            loading="lazy" alt="Botella de Lager Galapaguense">
+                        <picture class="products-item-art-glass">
+                            <img class="products-item-art-glass-image" src="assets/images/122026/lager-copa.webp" width="800" height="800"
+                                loading="lazy" alt="Copa de Lager Galapaguense">
+                        </picture>
+                    </figure>
+                </a>
+            </li>
         </ul>
 
         <button class="carousel-arrow carousel-arrow--prev" type="button" aria-label="Producto anterior">&#8249;</button>
@@ -194,6 +206,7 @@
             <button class="dot" type="button" aria-label="Ver producto 3"></button>
             <button class="dot" type="button" aria-label="Ver producto 4"></button>
             <button class="dot" type="button" aria-label="Ver producto 5"></button>
+            <button class="dot" type="button" aria-label="Ver producto 6, Lager Galapaguense"></button>
         </div>
 
     </section>
@@ -300,8 +313,7 @@
                 });
             });
 
-            // Only initialize carousel on mobile
-            if (window.innerWidth <= 768 && products.length > 0) {
+            if (products.length > 0) {
                 showProduct(currentIndex);
 
                 // Button navigation
