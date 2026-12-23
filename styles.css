@@ -1,7 +1,9 @@
+/* critical: * */
 /* Custom font: Vhiena for headings */
 @font-face {
     font-family: 'Vhiena';
-    src: url('assets/fonts/vhiena-regular/Vhiena Regular.otf') format('opentype');
+    src: url('assets/fonts/vhiena-regular/vhiena-regular.woff2') format('woff2'),
+         url('assets/fonts/vhiena-regular/Vhiena Regular.otf') format('opentype');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -59,16 +61,8 @@ h6 {
     transform: translate3d(0, 0, 0) scale(1);
 }
 
-.motion-hero-enter {
-    animation: motionHeroEnter 0.95s cubic-bezier(0.2, 0.75, 0.25, 1) both;
-}
-
-.hero-simple-content .hero-subtitle {
-    animation: motionHeroEnter 0.75s 0.12s ease both;
-}
-
-.hero-simple-content h1 {
-    animation: motionHeroEnter 0.9s 0.24s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+.hero-simple-content {
+    animation: motionHeroEnter 0.6s cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
 .btn-cta,
@@ -117,15 +111,11 @@ h6 {
 
 @keyframes motionHeroEnter {
     from {
-        opacity: 0;
-        transform: translateY(26px);
-        filter: blur(5px);
+        transform: translateY(16px);
     }
 
     to {
-        opacity: 1;
         transform: translateY(0);
-        filter: blur(0);
     }
 }
 
@@ -278,6 +268,7 @@ h6 {
     display: none;
 }
 
+/* critical: - */
 /* HERO ART SECTION */
 
 .hero-art {
@@ -343,6 +334,7 @@ h6 {
     z-index: 1;
 }
 
+/* critical: index */
 /* HERO IMAGE */
 
 .hero {
@@ -358,6 +350,16 @@ h6 {
     opacity: 0.8;
 }
 
+.hero.cover-pending ~ :is(.featured, .hero-art) img[loading="lazy"] {
+    display: none;
+}
+
+/* Home uses Vhiena only below the full-screen cover. */
+.hero.cover-pending ~ :is(.featured, .hero-art, .footer) :is(h2, h4) {
+    font-family: inherit;
+}
+
+/* critical: index planta restaurante sobre-nosotros */
 [data-loading-image] {
     position: relative;
 }
@@ -418,6 +420,7 @@ div[data-loading-image] .photo-load-status:not(:empty) {
     to { transform: rotate(360deg); }
 }
 
+/* critical: index */
 .hero-logo {
     width: 500px;
     height: auto;
@@ -441,6 +444,7 @@ div[data-loading-image] .photo-load-status:not(:empty) {
     }
 }
 
+/* critical: - */
 /* FEATURED SECTION */
 
 .featured {
@@ -694,6 +698,7 @@ div[data-loading-image] .photo-load-status:not(:empty) {
     }
 }
 
+/* critical: * */
 /* Menu Responsive */
 @media (max-width: 768px) {
     .logo-img {
@@ -959,6 +964,7 @@ div[data-loading-image] .photo-load-status:not(:empty) {
     }
 }
 
+/* critical: - */
 /* FOOTER */
 
 .footer {
@@ -1107,6 +1113,7 @@ div[data-loading-image] .photo-load-status:not(:empty) {
     }
 }
 
+/* critical: cervezas sobre-nosotros planta restaurante tienda */
 /* HERO SIMPLE - CONTACTO */
 
 .hero-simple {
@@ -1139,6 +1146,7 @@ div[data-loading-image] .photo-load-status:not(:empty) {
     }
 }
 
+/* critical: contacto */
 /* CONTACTO SECTION */
 
 .contact-page {
@@ -1656,6 +1664,7 @@ div[data-loading-image] .photo-load-status:not(:empty) {
     }
 }
 
+/* critical: sobre-nosotros */
 /* HERO ABOUT - Sobre Nosotros */
 
 .hero-about {
@@ -1727,6 +1736,7 @@ div[data-loading-image] .photo-load-status:not(:empty) {
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
 }
 
+/* critical: - */
 /* ABOUT MISION VISION */
 
 .about-mision-vision {
@@ -2053,6 +2063,7 @@ div[data-loading-image] .photo-load-status:not(:empty) {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
+/* critical: sobre-nosotros */
 /* Responsive About */
 
 @media (max-width: 1024px) {
@@ -2124,6 +2135,7 @@ div[data-loading-image] .photo-load-status:not(:empty) {
     }
 }
 
+/* critical: tienda */
 /* SHOP PAGE */
 
 .hero-shop {
@@ -2506,6 +2518,7 @@ div[data-loading-image] .photo-load-status:not(:empty) {
     transform: translateX(0);
 }
 
+/* critical: - */
 body.cart-open {
     overflow: hidden;
 }
@@ -3081,6 +3094,7 @@ body.cart-open {
     line-height: 1.6;
 }
 
+/* critical: tienda */
 /* Responsive Shop */
 
 @media (max-width: 1130px) {
@@ -3274,6 +3288,7 @@ body.cart-open {
     }
 }
 
+/* critical: sobre-nosotros cervezas planta restaurante tienda */
 /* CONSISTENT INTERNAL HERO TYPOGRAPHY */
 
 .hero-simple .hero-simple-content h1 {
@@ -3339,6 +3354,7 @@ body.cart-open {
     }
 }
 
+/* critical: cervezas */
 /* BEERS PAGE */
 
 .hero-beers {
@@ -3528,6 +3544,7 @@ body.cart-open {
     }
 }
 
+/* critical: * */
 .section-cover {
     position: absolute;
     inset: 0;
@@ -3559,6 +3576,7 @@ body.cart-open {
     z-index: 2;
 }
 
+/* critical: restaurante */
 /* RESTAURANTE */
 .restaurant-hero {
     min-height: 86vh;
@@ -3694,6 +3712,7 @@ body.cart-open {
     transform: scale(1.035);
 }
 
+/* critical: - */
 .restaurant-food {
     padding: clamp(80px, 10vw, 140px) max(24px, calc((100vw - 1320px) / 2));
     background: #f2eee7;
@@ -3844,6 +3863,7 @@ body.cart-open {
     transform: translateY(4px);
 }
 
+/* critical: restaurante */
 @media (max-width: 900px) {
     .restaurant-story,
     .restaurant-food-heading {
@@ -3945,6 +3965,7 @@ body.cart-open {
     }
 }
 
+/* critical: planta */
 /* VISITA A LA PLANTA */
 .plant-hero {
     min-height: 92vh;
@@ -4056,6 +4077,7 @@ body.cart-open {
     line-height: 1.75;
 }
 
+/* critical: - */
 .plant-includes {
     padding: clamp(90px, 10vw, 140px) max(25px, calc((100vw - 1240px) / 2));
     background: #171510;
@@ -4203,11 +4225,15 @@ body.cart-open {
     object-position: center 65%;
 }
 
+/* critical: * */
 @media (max-width: 1060px) {
     .menu a {
         margin-left: 20px;
     }
+}
 
+/* critical: planta */
+@media (max-width: 1060px) {
     .plant-intro,
     .plant-agencies,
     .plant-flexibility {
@@ -4296,6 +4322,7 @@ body.cart-open {
     }
 }
 
+/* critical: - */
 /* Contact page — collaboration section */
 .contact-page .plant-flexibility {
     grid-template-columns: 1.2fr 1fr;

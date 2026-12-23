@@ -115,8 +115,4 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { threshold: 0.12, rootMargin: '0px 0px -45px' });
 
     elements.forEach((element) => observer.observe(element));
-
-    document.querySelectorAll('.hero-simple-content, .hero-logo').forEach((element) => {
-        element.classList.add('motion-hero-enter');
-    });
 });
