@@ -60,7 +60,7 @@ if (photoFrames.length && 'IntersectionObserver' in window) {
 
 document.addEventListener('DOMContentLoaded', () => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
 
     const revealSelectors = [
         '.featured-header', '.products-item', '.hero-art-content', '.hero-art-image',
@@ -77,8 +77,25 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     const elements = [...document.querySelectorAll(revealSelectors.join(','))];
+    // Read the initial layout before applying any reveal transforms.
+    const inView = new Set(elements.filter(element => {
+        const rect = element.getBoundingClientRect();
+        return rect.height > 0 && rect.top < window.innerHeight && rect.bottom > 0;
+    }));
+    const repeat = '.beer-detail-art, .beer-detail-content';
+    const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            const element = entry.target;
+            element.classList.toggle('is-visible', entry.isIntersecting);
+            if (entry.isIntersecting && !element.matches(repeat)) observer.unobserve(element);
+        }
+    }, { threshold: 0.12 });
 
     elements.forEach((element, index) => {
+        if (inView.has(element)) {
+            if (!element.matches(repeat)) return;
+            element.classList.add('is-visible');
+        }
         element.classList.add('motion-reveal');
 
         if (element.matches('.about-image, .beer-detail-art, .plant-intro-photo, .plant-agencies-photo, .restaurant-photo')) {
@@ -97,22 +114,6 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             element.style.setProperty('--motion-delay', `${(index % 3) * 55}ms`);
         }
+        observer.observe(element);
     });
-
-    if (!('IntersectionObserver' in window)) {
-        elements.forEach((element) => element.classList.add('is-visible'));
-        return;
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            const element = entry.target;
-            element.classList.toggle('is-visible', entry.isIntersecting);
-            if (entry.isIntersecting && !element.matches('.beer-detail-art, .beer-detail-content')) {
-                observer.unobserve(element);
-            }
-        });
-    }, { threshold: 0.12, rootMargin: '0px 0px -45px' });
-
-    elements.forEach((element) => observer.observe(element));
 });

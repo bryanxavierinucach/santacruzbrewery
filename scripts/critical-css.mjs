@@ -6,6 +6,15 @@ const sections = css.split(/^\/\* critical: (.+?) \*\/\s*$/gm);
 const pages = readdirSync('.').filter(name => name.endsWith('.html'));
 const check = process.argv.includes('--check');
 
+// Keep the navigation and first titles stable while the full fonts download.
+function inlineFont(name, file, weight) {
+    const data = readFileSync('assets/fonts/' + file).toString('base64');
+    return `@font-face{font-family:"${name}";font-weight:${weight};src:url(data:font/woff2;base64,${data}) format("woff2")}`;
+}
+
+const menuFont = inlineFont('Poppins Menu', 'poppins/menu.woff2', 500);
+const headingFont = inlineFont('Vhiena Letras', 'vhiena-regular/letras.woff2', 400);
+
 function criticalStyles(page) {
     let styles = '';
     for (let i = 1; i < sections.length; i += 2) {
@@ -13,7 +22,8 @@ function criticalStyles(page) {
         if (targets.includes('*') || targets.includes(page)) styles += sections[i + 1];
     }
     // Keep spaces inside strings, descendant selectors and calc() expressions.
-    return styles.replace(/\/\*[\s\S]*?\*\//g, '')
+    const fonts = page === 'index' ? menuFont : menuFont + headingFont;
+    return fonts + styles.replace(/\/\*[\s\S]*?\*\//g, '')
         .replace(/"[^"]*"|'[^']*'|\s*([{};,])\s*|\s+/g, (token, punctuation) =>
             /^["']/.test(token) ? token : punctuation || ' ')
         .trim();
